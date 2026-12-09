@@ -1,0 +1,95 @@
+import evchargingnetwork.Customer;
+import evchargingnetwork.CustomerManager;
+
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
+import io.cucumber.java.en.Then;
+
+import java.util.Map;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
+public class AccountManagementSteps {
+
+    private CustomerManager customerManager;
+    private boolean registrationRejected;
+
+    @Given("the following customers are registered:")
+    public void theFollowingCustomersAreRegistered(
+            DataTable dataTable) {
+
+        customerManager = new CustomerManager();
+
+        for (Map<String, String> row :
+                dataTable.asMaps()) {
+
+            Customer customer = new Customer(
+                    row.get("id"),
+                    row.get("name"),
+                    row.get("email"),
+                    row.get("password")
+            );
+
+            customerManager.registerCustomer(customer);
+        }
+    }
+
+    @When("a Customer registers with id {string}, name {string}, email {string} and password {string}")
+    public void aCustomerRegisters(
+            String id, String name,
+            String email, String password) {
+
+        registrationRejected = false;
+
+        try {
+            customerManager.registerCustomer(
+                    new Customer(id, name, email, password)
+            );
+        } catch (IllegalArgumentException e) {
+            registrationRejected = true;
+        }
+    }
+
+    @Then("{int} customers should be registered")
+    public void customersShouldBeRegistered(
+            int expectedCount) {
+
+        assertEquals(
+                expectedCount,
+                customerManager.getAllCustomers().size()
+        );
+    }
+
+    @Then("the customer {string} should have the name {string} and email {string}")
+    public void theCustomerShouldHaveTheNameAndEmail(
+            String id, String name, String email) {
+
+        Customer customer =
+                customerManager.getCustomerById(id);
+
+        assertEquals(name, customer.getName());
+        assertEquals(email, customer.getEmail());
+    }
+
+    @Then("the customer {string} should have an account balance of {double}")
+    public void theCustomerShouldHaveAnAccountBalance(
+            String id, double expectedBalance) {
+
+        Customer customer =
+                customerManager.getCustomerById(id);
+
+        assertEquals(
+                expectedBalance,
+                customer.getAccount().getBalance(),
+                0.001
+        );
+    }
+
+    @Then("the customer registration should be rejected")
+    public void theCustomerRegistrationShouldBeRejected() {
+
+        assertTrue(registrationRejected);
+    }
+}

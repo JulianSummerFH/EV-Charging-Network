@@ -131,5 +131,57 @@ public class EVChargingNetwork {
 
         System.out.println("C01 - "
                 + chargerManager.getChargerById("C01").getStatus());
+        // US-C01: Register customer accounts
+        System.out.println("\n=== US-C01: Register customer accounts ===");
+
+        CustomerManager customerManager = new CustomerManager();
+
+        customerManager.registerCustomer(
+                new Customer("CU01", "Anna Berger",
+                        "anna@example.com", "Test1234")
+        );
+
+        customerManager.registerCustomer(
+                new Customer("CU02", "Lukas Weber",
+                        "lukas@example.com", "Test1234")
+        );
+
+        customerManager.registerCustomer(
+                new Customer("CU03", "Maria Fischer",
+                        "maria@example.com", "Test1234")
+        );
+
+        customerManager.registerCustomer(
+                new Customer("CU04", "David Wagner",
+                        "david@example.com", "Test1234")
+        );
+
+        customerManager.registerCustomer(
+                new Customer("CU05", "Laura Bauer",
+                        "laura@example.com", "Test1234")
+        );
+
+        for (Customer customer : customerManager.getAllCustomers()) {
+            System.out.println(
+                    customer.getId() + " - "
+                            + customer.getName() + " - "
+                            + customer.getEmail()
+            );
+        }
+
+        try {
+            customerManager.registerCustomer(
+                    new Customer("CU06", "Duplicate Customer",
+                            "anna@example.com", "Test1234")
+            );
+        } catch (IllegalArgumentException e) {
+            System.out.println(
+                    "Registration rejected: " + e.getMessage()
+            );
+        }
+
+        System.out.println("Total customers: "
+                + customerManager.getAllCustomers().size());
     }
+
 }
