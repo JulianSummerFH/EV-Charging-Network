@@ -16,6 +16,7 @@ public class NetworkAdministrationSteps {
     private ChargingStationManager network;
     private List<ChargingStation> displayedStations;
     private boolean creationRejected;
+    private boolean updateRejected;
 
     @Given("the charging network contains the following charging stations:")
     public void theChargingNetworkContainsTheFollowingChargingStations(DataTable dataTable) {
@@ -94,5 +95,22 @@ public class NetworkAdministrationSteps {
                         .toList();
 
         assertEquals(expectedStations, actualStations);
+    }
+    @When("the Owner updates the charging station {string} with name {string}")
+    public void theOwnerUpdatesTheChargingStation(String id, String name) {
+        updateRejected = false;
+
+        try {
+            network.updateChargingStation(id, name);
+        } catch (IllegalArgumentException e) {
+            updateRejected = true;
+        }
+
+        displayedStations = network.getAllChargingStations();
+    }
+
+    @Then("the charging station update should be rejected")
+    public void theChargingStationUpdateShouldBeRejected() {
+        assertTrue(updateRejected);
     }
 }

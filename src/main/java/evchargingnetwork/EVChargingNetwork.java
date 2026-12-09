@@ -41,5 +41,26 @@ public class EVChargingNetwork {
 
         System.out.println("Total charging stations: "
                 + stationManager.getAllChargingStations().size());
+
+        // US-O03: Update charging station
+        System.out.println("\n=== US-O03: Update charging station ===");
+
+        stationManager.updateChargingStation("S01", "Vienna North");
+
+        for (ChargingStation station : stationManager.getAllChargingStations()) {
+            if (station.getId().equals("S01")) {
+                System.out.println("Updated station: "
+                        + station.getId() + " - " + station.getName());
+            }
+        }
+
+        try {
+            stationManager.updateChargingStation("S99", "Unknown Station");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Update rejected: " + e.getMessage());
+        }
+
+        System.out.println("Total charging stations: "
+                + stationManager.getAllChargingStations().size());
     }
 }

@@ -2,9 +2,8 @@ package evchargingnetwork;
 
 public class ChargingStation {
 
-
     private final String id;
-    private final String name;
+    private String name;
 
     public ChargingStation(String id, String name) {
         this.id = id;
@@ -17,5 +16,9 @@ public class ChargingStation {
 
     public String getName() {
         return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 }

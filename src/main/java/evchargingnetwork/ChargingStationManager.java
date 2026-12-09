@@ -23,4 +23,18 @@ public class ChargingStationManager {
     public List<ChargingStation> getAllChargingStations() {
         return new ArrayList<>(chargingStations);
     }
+
+    public void updateChargingStation(String id, String name) {
+
+        for (ChargingStation station : chargingStations) {
+            if (station.getId().equals(id)) {
+                station.setName(name);
+                return;
+            }
+        }
+
+        throw new IllegalArgumentException(
+                "Charging station not found: " + id
+        );
+    }
 }

@@ -51,3 +51,22 @@ Feature: Network Administration
     Then the charging station creation should be rejected
     And 1 charging stations should be displayed
     And the charging station "S01" should have the name "Vienna Central"
+
+  @US-O03
+  Scenario: Update an existing charging station
+    Given the charging network contains the following charging stations:
+      | id  | name           |
+      | S01 | Vienna Central |
+    When the Owner updates the charging station "S01" with name "Vienna North"
+    Then the charging station "S01" should have the name "Vienna North"
+    And 1 charging stations should be displayed
+
+  @US-O03
+  Scenario: Reject updating a non-existing charging station
+    Given the charging network contains the following charging stations:
+      | id  | name           |
+      | S01 | Vienna Central |
+    When the Owner updates the charging station "S99" with name "Vienna North"
+    Then the charging station update should be rejected
+    And the charging station "S01" should have the name "Vienna Central"
+    And 1 charging stations should be displayed
