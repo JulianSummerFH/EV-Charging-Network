@@ -50,4 +50,21 @@ public class ChargerManager {
 
         return result;
     }
+    public Charger getChargerById(String id) {
+
+        for (Charger charger : chargers) {
+            if (charger.getId().equals(id)) {
+                return charger;
+            }
+        }
+
+        throw new IllegalArgumentException(
+                "Charger not found: " + id
+        );
+    }
+
+    public void updateChargerStatus(String id, ChargerStatus status) {
+        getChargerById(id).setStatus(status);
+    }
+
 }

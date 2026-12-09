@@ -108,5 +108,28 @@ public class EVChargingNetwork {
         }
 
         System.out.println("\nTotal chargers: " + totalChargers);
+        // US-O07: Update charger status
+        System.out.println("\n=== US-O07: Update charger status ===");
+
+        chargerManager.updateChargerStatus(
+                "C01", ChargerStatus.OCCUPIED
+        );
+
+        chargerManager.updateChargerStatus(
+                "C02", ChargerStatus.OUT_OF_ORDER
+        );
+
+        System.out.println("C01 - "
+                + chargerManager.getChargerById("C01").getStatus());
+
+        System.out.println("C02 - "
+                + chargerManager.getChargerById("C02").getStatus());
+
+        chargerManager.updateChargerStatus(
+                "C01", ChargerStatus.AVAILABLE
+        );
+
+        System.out.println("C01 - "
+                + chargerManager.getChargerById("C01").getStatus());
     }
 }

@@ -197,4 +197,25 @@ public class NetworkAdministrationSteps {
 
         assertEquals(expectedChargers, actualChargers);
     }
+    @When("the Owner sets the status of charger {string} to {string}")
+    public void theOwnerSetsTheStatusOfCharger(
+            String id, String status) {
+
+        chargerManager.updateChargerStatus(
+                id,
+                ChargerStatus.valueOf(status)
+        );
+    }
+
+    @Then("the charger {string} should have the status {string}")
+    public void theChargerShouldHaveTheStatus(
+            String id, String expectedStatus) {
+
+        Charger charger = chargerManager.getChargerById(id);
+
+        assertEquals(
+                ChargerStatus.valueOf(expectedStatus),
+                charger.getStatus()
+        );
+    }
 }

@@ -162,3 +162,36 @@ Feature: Network Administration
       | id  | stationId | type | status    |
       | C19 | S10       | AC   | AVAILABLE |
       | C20 | S10       | DC   | AVAILABLE |
+
+  @US-O07
+  Scenario: Set a charger to occupied
+    Given the charging network contains the following charging stations:
+      | id  | name           |
+      | S01 | Vienna Central |
+    And the charging network contains the following chargers:
+      | id  | stationId | type | status    |
+      | C01 | S01       | AC   | AVAILABLE |
+    When the Owner sets the status of charger "C01" to "OCCUPIED"
+    Then the charger "C01" should have the status "OCCUPIED"
+
+  @US-O07
+  Scenario: Set a charger to out of order
+    Given the charging network contains the following charging stations:
+      | id  | name           |
+      | S01 | Vienna Central |
+    And the charging network contains the following chargers:
+      | id  | stationId | type | status    |
+      | C01 | S01       | DC   | AVAILABLE |
+    When the Owner sets the status of charger "C01" to "OUT_OF_ORDER"
+    Then the charger "C01" should have the status "OUT_OF_ORDER"
+
+  @US-O07
+  Scenario: Set an occupied charger back to available
+    Given the charging network contains the following charging stations:
+      | id  | name           |
+      | S01 | Vienna Central |
+    And the charging network contains the following chargers:
+      | id  | stationId | type | status   |
+      | C01 | S01       | AC   | OCCUPIED |
+    When the Owner sets the status of charger "C01" to "AVAILABLE"
+    Then the charger "C01" should have the status "AVAILABLE"
