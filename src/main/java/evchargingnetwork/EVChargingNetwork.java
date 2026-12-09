@@ -1,0 +1,45 @@
+package evchargingnetwork;
+
+public class EVChargingNetwork {
+
+    public static void main(String[] args) {
+
+        ChargingStationManager stationManager =
+                new ChargingStationManager();
+
+        // US-O02: Create charging stations
+        stationManager.addChargingStation(new ChargingStation("S01", "Vienna Central"));
+        stationManager.addChargingStation(new ChargingStation("S02", "Vienna West"));
+        stationManager.addChargingStation(new ChargingStation("S03", "Graz Central"));
+        stationManager.addChargingStation(new ChargingStation("S04", "Linz Central"));
+        stationManager.addChargingStation(new ChargingStation("S05", "Salzburg Central"));
+        stationManager.addChargingStation(new ChargingStation("S06", "Innsbruck Central"));
+        stationManager.addChargingStation(new ChargingStation("S07", "Klagenfurt Central"));
+        stationManager.addChargingStation(new ChargingStation("S08", "St. Poelten"));
+        stationManager.addChargingStation(new ChargingStation("S09", "Eisenstadt"));
+        stationManager.addChargingStation(new ChargingStation("S10", "Bregenz"));
+
+        // US-O01: View all charging stations
+        System.out.println("=== US-O01: View all charging stations ===");
+
+        for (ChargingStation station : stationManager.getAllChargingStations()) {
+            System.out.println(station.getId() + " - " + station.getName());
+        }
+
+        System.out.println("Total charging stations: "
+                + stationManager.getAllChargingStations().size());
+
+        // US-O02: Reject duplicate station ID
+        System.out.println("\n=== US-O02: Create charging station ===");
+
+        try {
+            stationManager.addChargingStation(
+                    new ChargingStation("S01", "Duplicate Station"));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Creation rejected: " + e.getMessage());
+        }
+
+        System.out.println("Total charging stations: "
+                + stationManager.getAllChargingStations().size());
+    }
+}
