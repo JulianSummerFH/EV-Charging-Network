@@ -70,3 +70,95 @@ Feature: Network Administration
     Then the charging station update should be rejected
     And the charging station "S01" should have the name "Vienna Central"
     And 1 charging stations should be displayed
+
+  @US-O05
+  Scenario: View chargers at a charging station
+    Given the charging network contains the following charging stations:
+      | id  | name           |
+      | S01 | Vienna Central |
+      | S02 | Vienna West    |
+    And the charging network contains the following chargers:
+      | id  | stationId | type | status    |
+      | C01 | S01       | AC   | AVAILABLE |
+      | C02 | S01       | DC   | AVAILABLE |
+      | C03 | S02       | AC   | AVAILABLE |
+      | C04 | S02       | DC   | AVAILABLE |
+    When the Owner views the chargers at charging station "S01"
+    Then 2 chargers should be displayed
+    And the following chargers should be displayed:
+      | id  | stationId | type | status    |
+      | C01 | S01       | AC   | AVAILABLE |
+      | C02 | S01       | DC   | AVAILABLE |
+
+  @US-O05
+  Scenario: View chargers at a station without chargers
+    Given the charging network contains the following charging stations:
+      | id  | name           |
+      | S01 | Vienna Central |
+    When the Owner views the chargers at charging station "S01"
+    Then 0 chargers should be displayed
+
+  @US-O06
+  Scenario: Add an AC charger to a charging station
+    Given the charging network contains the following charging stations:
+      | id  | name           |
+      | S01 | Vienna Central |
+    When the Owner adds charger "C01" of type "AC" to charging station "S01"
+    Then 1 chargers should be displayed
+    And the following chargers should be displayed:
+      | id  | stationId | type | status    |
+      | C01 | S01       | AC   | AVAILABLE |
+
+  @US-O06
+  Scenario: Add a DC charger to a charging station
+    Given the charging network contains the following charging stations:
+      | id  | name           |
+      | S01 | Vienna Central |
+    When the Owner adds charger "C02" of type "DC" to charging station "S01"
+    Then 1 chargers should be displayed
+    And the following chargers should be displayed:
+      | id  | stationId | type | status    |
+      | C02 | S01       | DC   | AVAILABLE |
+
+  @US-O05
+  Scenario: View chargers across all ten charging stations
+    Given the charging network contains the following charging stations:
+      | id  | name               |
+      | S01 | Vienna Central     |
+      | S02 | Vienna West        |
+      | S03 | Graz Central       |
+      | S04 | Linz Central       |
+      | S05 | Salzburg Central   |
+      | S06 | Innsbruck Central  |
+      | S07 | Klagenfurt Central |
+      | S08 | St. Poelten        |
+      | S09 | Eisenstadt         |
+      | S10 | Bregenz            |
+    And the charging network contains the following chargers:
+      | id  | stationId | type | status    |
+      | C01 | S01       | AC   | AVAILABLE |
+      | C02 | S01       | DC   | AVAILABLE |
+      | C03 | S02       | AC   | AVAILABLE |
+      | C04 | S02       | DC   | AVAILABLE |
+      | C05 | S03       | AC   | AVAILABLE |
+      | C06 | S03       | DC   | AVAILABLE |
+      | C07 | S04       | AC   | AVAILABLE |
+      | C08 | S04       | DC   | AVAILABLE |
+      | C09 | S05       | AC   | AVAILABLE |
+      | C10 | S05       | DC   | AVAILABLE |
+      | C11 | S06       | AC   | AVAILABLE |
+      | C12 | S06       | DC   | AVAILABLE |
+      | C13 | S07       | AC   | AVAILABLE |
+      | C14 | S07       | DC   | AVAILABLE |
+      | C15 | S08       | AC   | AVAILABLE |
+      | C16 | S08       | DC   | AVAILABLE |
+      | C17 | S09       | AC   | AVAILABLE |
+      | C18 | S09       | DC   | AVAILABLE |
+      | C19 | S10       | AC   | AVAILABLE |
+      | C20 | S10       | DC   | AVAILABLE |
+    When the Owner views the chargers at charging station "S10"
+    Then 2 chargers should be displayed
+    And the following chargers should be displayed:
+      | id  | stationId | type | status    |
+      | C19 | S10       | AC   | AVAILABLE |
+      | C20 | S10       | DC   | AVAILABLE |

@@ -62,5 +62,51 @@ public class EVChargingNetwork {
 
         System.out.println("Total charging stations: "
                 + stationManager.getAllChargingStations().size());
+
+        // US-O06: Add chargers
+        System.out.println("\n=== US-O06: Add chargers ===");
+
+        ChargerManager chargerManager =
+                new ChargerManager(stationManager);
+
+        int chargerNumber = 1;
+
+        for (ChargingStation station : stationManager.getAllChargingStations()) {
+
+            chargerManager.addCharger(new Charger(
+                    String.format("C%02d", chargerNumber++),
+                    station.getId(),
+                    ChargerType.AC
+            ));
+
+            chargerManager.addCharger(new Charger(
+                    String.format("C%02d", chargerNumber++),
+                    station.getId(),
+                    ChargerType.DC
+            ));
+        }
+
+        // US-O05: View chargers per station
+        System.out.println("\n=== US-O05: View chargers per station ===");
+
+        int totalChargers = 0;
+
+        for (ChargingStation station : stationManager.getAllChargingStations()) {
+
+            System.out.println("\n" + station.getId()
+                    + " - " + station.getName());
+
+            for (Charger charger :
+                    chargerManager.getChargersByStation(station.getId())) {
+
+                System.out.println(charger.getId()
+                        + " - " + charger.getType()
+                        + " - " + charger.getStatus());
+
+                totalChargers++;
+            }
+        }
+
+        System.out.println("\nTotal chargers: " + totalChargers);
     }
 }

@@ -10,6 +10,10 @@ import java.util.Map;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
+import evchargingnetwork.Charger;
+import evchargingnetwork.ChargerManager;
+import evchargingnetwork.ChargerType;
+import evchargingnetwork.ChargerStatus;
 
 public class NetworkAdministrationSteps {
 
@@ -17,6 +21,8 @@ public class NetworkAdministrationSteps {
     private List<ChargingStation> displayedStations;
     private boolean creationRejected;
     private boolean updateRejected;
+    private ChargerManager chargerManager;
+    private List<Charger> displayedChargers;
 
     @Given("the charging network contains the following charging stations:")
     public void theChargingNetworkContainsTheFollowingChargingStations(DataTable dataTable) {
@@ -112,5 +118,83 @@ public class NetworkAdministrationSteps {
     @Then("the charging station update should be rejected")
     public void theChargingStationUpdateShouldBeRejected() {
         assertTrue(updateRejected);
+    }
+    @Given("the charging network contains the following chargers:")
+    public void theChargingNetworkContainsTheFollowingChargers(
+            DataTable dataTable) {
+
+        chargerManager = new ChargerManager(network);
+
+        for (Map<String, String> row : dataTable.asMaps()) {
+
+            Charger charger = new Charger(
+                    row.get("id"),
+                    row.get("stationId"),
+                    ChargerType.valueOf(row.get("type"))
+            );
+
+            charger.setStatus(
+                    ChargerStatus.valueOf(row.get("status"))
+            );
+
+            chargerManager.addCharger(charger);
+        }
+    }
+
+    @When("the Owner views the chargers at charging station {string}")
+    public void theOwnerViewsTheChargersAtChargingStation(
+            String stationId) {
+
+        if (chargerManager == null) {
+            chargerManager = new ChargerManager(network);
+        }
+
+        displayedChargers =
+                chargerManager.getChargersByStation(stationId);
+    }
+
+    @When("the Owner adds charger {string} of type {string} to charging station {string}")
+    public void theOwnerAddsCharger(
+            String id, String type, String stationId) {
+
+        if (chargerManager == null) {
+            chargerManager = new ChargerManager(network);
+        }
+
+        Charger charger = new Charger(
+                id,
+                stationId,
+                ChargerType.valueOf(type)
+        );
+
+        chargerManager.addCharger(charger);
+
+        displayedChargers =
+                chargerManager.getChargersByStation(stationId);
+    }
+
+    @Then("{int} chargers should be displayed")
+    public void chargersShouldBeDisplayed(int expectedCount) {
+        assertEquals(expectedCount, displayedChargers.size());
+    }
+
+    @Then("the following chargers should be displayed:")
+    public void theFollowingChargersShouldBeDisplayed(
+            DataTable dataTable) {
+
+        List<Map<String, String>> expectedChargers =
+                dataTable.asMaps();
+
+        List<Map<String, String>> actualChargers =
+                displayedChargers.stream()
+                        .map(charger -> Map.of(
+                                "id", charger.getId(),
+                                "stationId", charger.getStationId(),
+                                "type", charger.getType().name(),
+                                "status", charger.getStatus().name()
+                        ))
+                        .toList();
+
+        assertEquals(expectedChargers, actualChargers);
     }
 }
