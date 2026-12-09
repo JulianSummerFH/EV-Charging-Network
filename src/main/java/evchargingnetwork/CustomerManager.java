@@ -45,4 +45,19 @@ public class CustomerManager {
                 "Customer not found: " + id
         );
     }
+    public Customer login(String email, String password) {
+
+        for (Customer customer : customers) {
+
+            if (customer.getEmail().equalsIgnoreCase(email)
+                    && customer.matchesPassword(password)) {
+
+                return customer;
+            }
+        }
+
+        throw new IllegalArgumentException(
+                "Invalid email or password"
+        );
+    }
 }

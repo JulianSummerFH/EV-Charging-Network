@@ -22,3 +22,21 @@ Feature: Account Management
     Then the customer registration should be rejected
     And 1 customers should be registered
     And the customer "CU01" should have the name "Anna Berger" and email "anna@example.com"
+
+
+  @US-C02
+  Scenario: Log in with valid credentials
+    Given the following customers are registered:
+      | id   | name        | email            | password |
+      | CU01 | Anna Berger | anna@example.com | Test1234 |
+    When a Customer logs in with email "anna@example.com" and password "Test1234"
+    Then the customer login should be successful
+    And the logged in customer should have the id "CU01"
+
+  @US-C02
+  Scenario: Reject login with an incorrect password
+    Given the following customers are registered:
+      | id   | name        | email            | password |
+      | CU01 | Anna Berger | anna@example.com | Test1234 |
+    When a Customer logs in with email "anna@example.com" and password "WrongPassword"
+    Then the customer login should be rejected

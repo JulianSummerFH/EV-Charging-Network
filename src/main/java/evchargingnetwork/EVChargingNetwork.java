@@ -182,6 +182,30 @@ public class EVChargingNetwork {
 
         System.out.println("Total customers: "
                 + customerManager.getAllCustomers().size());
+        // US-C02: Customer login
+        System.out.println("\n=== US-C02: Customer login ===");
+
+        try {
+            Customer loggedInCustomer = customerManager.login(
+                    "anna@example.com", "Test1234"
+            );
+
+            System.out.println("Login successful: "
+                    + loggedInCustomer.getId() + " - "
+                    + loggedInCustomer.getName());
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Login rejected: " + e.getMessage());
+        }
+
+        try {
+            customerManager.login(
+                    "anna@example.com", "WrongPassword"
+            );
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Login rejected: " + e.getMessage());
+        }
     }
 
 }

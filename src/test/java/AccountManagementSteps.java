@@ -10,11 +10,14 @@ import java.util.Map;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertNotNull;
 
 public class AccountManagementSteps {
 
     private CustomerManager customerManager;
     private boolean registrationRejected;
+    private Customer loggedInCustomer;
+    private boolean loginRejected;
 
     @Given("the following customers are registered:")
     public void theFollowingCustomersAreRegistered(
@@ -91,5 +94,41 @@ public class AccountManagementSteps {
     public void theCustomerRegistrationShouldBeRejected() {
 
         assertTrue(registrationRejected);
+    }
+    @When("a Customer logs in with email {string} and password {string}")
+    public void aCustomerLogsIn(
+            String email, String password) {
+
+        loginRejected = false;
+        loggedInCustomer = null;
+
+        try {
+            loggedInCustomer =
+                    customerManager.login(email, password);
+        } catch (IllegalArgumentException e) {
+            loginRejected = true;
+        }
+    }
+
+    @Then("the customer login should be successful")
+    public void theCustomerLoginShouldBeSuccessful() {
+
+        assertNotNull(loggedInCustomer);
+    }
+
+    @Then("the logged in customer should have the id {string}")
+    public void theLoggedInCustomerShouldHaveTheId(
+            String expectedId) {
+
+        assertEquals(
+                expectedId,
+                loggedInCustomer.getId()
+        );
+    }
+
+    @Then("the customer login should be rejected")
+    public void theCustomerLoginShouldBeRejected() {
+
+        assertTrue(loginRejected);
     }
 }
