@@ -11,6 +11,8 @@ import java.util.Map;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.assertNotNull;
+import evchargingnetwork.PrepaidLoadItem;
+import java.util.List;
 
 public class AccountManagementSteps {
 
@@ -20,6 +22,7 @@ public class AccountManagementSteps {
     private boolean loginRejected;
     private double displayedBalance;
     private boolean balanceRequestRejected;
+    private boolean preloadRejected;
 
     @Given("the following customers are registered:")
     public void theFollowingCustomersAreRegistered(
@@ -166,5 +169,66 @@ public class AccountManagementSteps {
     public void theAccountBalanceRequestShouldBeRejected() {
 
         assertTrue(balanceRequestRejected);
+    }
+    @When("the Customer preloads account {string} with {double} EUR")
+    public void theCustomerPreloadsAccount(
+            String customerId, double amount) {
+
+        preloadRejected = false;
+
+        try {
+            customerManager.preloadAccount(customerId, amount);
+
+        } catch (IllegalArgumentException e) {
+            preloadRejected = true;
+        }
+    }
+
+    @Then("the customer {string} should have {int} prepaid load items")
+    public void theCustomerShouldHavePrepaidLoadItems(
+            String customerId, int expectedCount) {
+
+        Customer customer =
+                customerManager.getCustomerById(customerId);
+
+        assertEquals(
+                expectedCount,
+                customer.getAccount().getPrepaidLoadItems().size()
+        );
+    }
+
+    @Then("the preload should be rejected")
+    public void thePreloadShouldBeRejected() {
+
+        assertTrue(preloadRejected);
+    }
+    @Then("the prepaid load items of customer {string} should be:")
+    public void thePrepaidLoadItemsShouldBe(
+            String customerId, DataTable dataTable) {
+
+        List<Map<String, String>> expected =
+                dataTable.asMaps();
+
+        List<PrepaidLoadItem> actual =
+                customerManager.getCustomerById(customerId)
+                        .getAccount()
+                        .getPrepaidLoadItems();
+
+        assertEquals(expected.size(), actual.size());
+
+        for (int i = 0; i < expected.size(); i++) {
+
+            assertEquals(
+                    Double.parseDouble(expected.get(i).get("amount")),
+                    actual.get(i).getAmount(),
+                    0.001
+            );
+
+            assertEquals(
+                    Double.parseDouble(expected.get(i).get("balanceAfter")),
+                    actual.get(i).getBalanceAfter(),
+                    0.001
+            );
+        }
     }
 }

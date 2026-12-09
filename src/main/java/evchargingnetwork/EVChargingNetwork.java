@@ -231,6 +231,42 @@ public class EVChargingNetwork {
                     "Balance request rejected: " + e.getMessage()
             );
         }
+        // US-C06: Preload customer account
+        System.out.println("\n=== US-C06: Preload customer account ===");
+
+        customerManager.preloadAccount("CU01", 50.0);
+        customerManager.preloadAccount("CU01", 25.0);
+
+        try {
+            customerManager.preloadAccount("CU01", -20.0);
+
+        } catch (IllegalArgumentException e) {
+            System.out.println(
+                    "Preload rejected: " + e.getMessage()
+            );
+        }
+
+        CustomerAccount account =
+                customerManager.getCustomerById("CU01").getAccount();
+
+        for (PrepaidLoadItem item : account.getPrepaidLoadItems()) {
+
+            System.out.printf(
+                    "Preload: %.2f EUR - Balance after: %.2f EUR%n",
+                    item.getAmount(),
+                    item.getBalanceAfter()
+            );
+        }
+
+        System.out.printf(
+                "Current balance: %.2f EUR%n",
+                account.getBalance()
+        );
+
+        System.out.println(
+                "Total prepaid load items: "
+                        + account.getPrepaidLoadItems().size()
+        );
     }
 
 }

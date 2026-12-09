@@ -65,4 +65,9 @@ public class CustomerManager {
                 .getAccount()
                 .getBalance();
     }
+    public void preloadAccount(String customerId, double amount) {
+        getCustomerById(customerId)
+                .getAccount()
+                .preload(amount);
+    }
 }

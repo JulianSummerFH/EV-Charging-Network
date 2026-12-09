@@ -57,3 +57,37 @@ Feature: Account Management
       | CU01 | Anna Berger | anna@example.com | Test1234 |
     When the Customer views the account balance of "CU99"
     Then the account balance request should be rejected
+
+
+  @US-C06
+  Scenario: Preload a customer account
+    Given the following customers are registered:
+      | id   | name        | email            | password |
+      | CU01 | Anna Berger | anna@example.com | Test1234 |
+    When the Customer preloads account "CU01" with 50.0 EUR
+    Then the customer "CU01" should have an account balance of 50.0
+    And the customer "CU01" should have 1 prepaid load items
+
+  @US-C06
+  Scenario: Preload a customer account multiple times
+    Given the following customers are registered:
+      | id   | name        | email            | password |
+      | CU01 | Anna Berger | anna@example.com | Test1234 |
+    When the Customer preloads account "CU01" with 50.0 EUR
+    And the Customer preloads account "CU01" with 25.0 EUR
+    Then the customer "CU01" should have an account balance of 75.0
+    And the customer "CU01" should have 2 prepaid load items
+    And the prepaid load items of customer "CU01" should be:
+      | amount | balanceAfter |
+      | 50.0   | 50.0         |
+      | 25.0   | 75.0         |
+
+  @US-C06
+  Scenario: Reject a negative preload amount
+    Given the following customers are registered:
+      | id   | name        | email            | password |
+      | CU01 | Anna Berger | anna@example.com | Test1234 |
+    When the Customer preloads account "CU01" with -20.0 EUR
+    Then the preload should be rejected
+    And the customer "CU01" should have an account balance of 0.0
+    And the customer "CU01" should have 0 prepaid load items
