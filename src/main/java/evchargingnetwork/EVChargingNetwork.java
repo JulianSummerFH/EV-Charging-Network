@@ -206,6 +206,31 @@ public class EVChargingNetwork {
         } catch (IllegalArgumentException e) {
             System.out.println("Login rejected: " + e.getMessage());
         }
+        // US-C05: View account balance
+        System.out.println("\n=== US-C05: View account balance ===");
+
+        for (Customer customer : customerManager.getAllCustomers()) {
+
+            double balance = customerManager.getAccountBalance(
+                    customer.getId()
+            );
+
+            System.out.printf(
+                    "%s - %s - Balance: %.2f EUR%n",
+                    customer.getId(),
+                    customer.getName(),
+                    balance
+            );
+        }
+
+        try {
+            customerManager.getAccountBalance("CU99");
+
+        } catch (IllegalArgumentException e) {
+            System.out.println(
+                    "Balance request rejected: " + e.getMessage()
+            );
+        }
     }
 
 }

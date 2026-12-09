@@ -60,4 +60,9 @@ public class CustomerManager {
                 "Invalid email or password"
         );
     }
+    public double getAccountBalance(String customerId) {
+        return getCustomerById(customerId)
+                .getAccount()
+                .getBalance();
+    }
 }

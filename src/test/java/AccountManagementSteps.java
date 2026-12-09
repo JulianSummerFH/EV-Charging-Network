@@ -18,6 +18,8 @@ public class AccountManagementSteps {
     private boolean registrationRejected;
     private Customer loggedInCustomer;
     private boolean loginRejected;
+    private double displayedBalance;
+    private boolean balanceRequestRejected;
 
     @Given("the following customers are registered:")
     public void theFollowingCustomersAreRegistered(
@@ -130,5 +132,39 @@ public class AccountManagementSteps {
     public void theCustomerLoginShouldBeRejected() {
 
         assertTrue(loginRejected);
+
+    }
+    @When("the Customer views the account balance of {string}")
+    public void theCustomerViewsTheAccountBalance(
+            String customerId) {
+
+        balanceRequestRejected = false;
+
+        try {
+            displayedBalance =
+                    customerManager.getAccountBalance(customerId);
+
+        } catch (IllegalArgumentException e) {
+            balanceRequestRejected = true;
+        }
+    }
+
+    @Then("the displayed account balance should be {double}")
+    public void theDisplayedAccountBalanceShouldBe(
+            double expectedBalance) {
+
+        assertTrue(!balanceRequestRejected);
+
+        assertEquals(
+                expectedBalance,
+                displayedBalance,
+                0.001
+        );
+    }
+
+    @Then("the account balance request should be rejected")
+    public void theAccountBalanceRequestShouldBeRejected() {
+
+        assertTrue(balanceRequestRejected);
     }
 }

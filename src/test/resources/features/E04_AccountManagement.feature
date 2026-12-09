@@ -40,3 +40,20 @@ Feature: Account Management
       | CU01 | Anna Berger | anna@example.com | Test1234 |
     When a Customer logs in with email "anna@example.com" and password "WrongPassword"
     Then the customer login should be rejected
+
+
+  @US-C05
+  Scenario: View the balance of a customer account
+    Given the following customers are registered:
+      | id   | name        | email            | password |
+      | CU01 | Anna Berger | anna@example.com | Test1234 |
+    When the Customer views the account balance of "CU01"
+    Then the displayed account balance should be 0.0
+
+  @US-C05
+  Scenario: Reject viewing the balance of an unknown customer
+    Given the following customers are registered:
+      | id   | name        | email            | password |
+      | CU01 | Anna Berger | anna@example.com | Test1234 |
+    When the Customer views the account balance of "CU99"
+    Then the account balance request should be rejected
